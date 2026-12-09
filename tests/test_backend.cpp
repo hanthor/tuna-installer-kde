@@ -92,6 +92,10 @@ void BackendTest::recipeValidation_data()
     QTest::newRow("missing-disk") << "" << "example/image" << false << "tunaos" << "none" << "" << "No disk selected";
     QTest::newRow("missing-image") << "/dev/vda" << "" << false << "tunaos" << "none" << "" << "No OS image specified";
     QTest::newRow("missing-hostname") << "/dev/vda" << "example/image" << false << "" << "none" << "" << "Hostname is required";
+    QTest::newRow("hostname-with-space") << "/dev/vda" << "example/image" << false << "bad host" << "none" << "" << "Hostname may contain only letters, digits and hyphens, and cannot start or end with a hyphen";
+    QTest::newRow("hostname-leading-hyphen") << "/dev/vda" << "example/image" << false << "-tuna" << "none" << "" << "Hostname may contain only letters, digits and hyphens, and cannot start or end with a hyphen";
+    QTest::newRow("hostname-trailing-newline") << "/dev/vda" << "example/image" << false << "tunaos\n" << "none" << "" << "Hostname may contain only letters, digits and hyphens, and cannot start or end with a hyphen";
+    QTest::newRow("hostname-with-hyphen") << "/dev/vda" << "example/image" << false << "tuna-os-1" << "none" << "" << "";
     QTest::newRow("unknown-encryption") << "/dev/vda" << "example/image" << false << "tunaos" << "plain" << "" << "Unknown encryption type: plain";
     QTest::newRow("missing-passphrase") << "/dev/vda" << "example/image" << false << "tunaos" << "luks-passphrase" << "" << "Encryption passphrase is required";
     QTest::newRow("valid-passphrase") << "/dev/vda" << "example/image" << false << "tunaos" << "luks-passphrase" << "secret" << "";

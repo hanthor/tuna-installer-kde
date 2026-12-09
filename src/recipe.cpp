@@ -1,6 +1,7 @@
 #include "recipe.h"
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QRegularExpression>
 
 QJsonObject Recipe::toJson() const
 {
@@ -69,6 +70,13 @@ QString Recipe::validationError() const
         return QStringLiteral("No OS image specified");
     if (hostname.isEmpty())
         return QStringLiteral("Hostname is required");
+    // Same rule as the hostname pattern in fisherman-recipe.schema.json, so a bad
+    // name is refused here instead of by fisherman partway through an install.
+    // \z, not $: $ would also accept a trailing newline.
+    static const QRegularExpression kHostname(
+        QStringLiteral("^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\\z"));
+    if (!kHostname.match(hostname).hasMatch())
+        return QStringLiteral("Hostname may contain only letters, digits and hyphens, and cannot start or end with a hyphen");
     static const QStringList kEncTypes = {
         QStringLiteral("none"), QStringLiteral("luks-passphrase"),
         QStringLiteral("tpm2-luks"), QStringLiteral("tpm2-luks-passphrase")};
