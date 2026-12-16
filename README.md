@@ -46,6 +46,14 @@ cmake --build build
 ./build/tuna-installer-kde
 ```
 
+The Installing step runs the `fisherman` backend with privileges, so a real
+install needs `/usr/local/bin/fisherman` on the host: natively the installer
+runs it through `sudo`, and inside the Flatpak through `flatpak-spawn --host
+pkexec`, which relies on the live ISO symlinking the bundled fisherman to that
+path and installing its polkit policy. On a development machine without that
+setup the wizard still runs through the Confirm step, but the Installing step
+ends with "Installation failed (exit code N)".
+
 ## Running Tests
 
 ### Backend Unit Tests
