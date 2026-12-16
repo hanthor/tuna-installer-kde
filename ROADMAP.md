@@ -1,6 +1,6 @@
 # TunaOS KDE Installer — Roadmap
 
-**Last updated**: 2026-08-29 | **Maintainer**: tuna-os (hanthor)
+**Last updated**: 2026-12-16 | **Maintainer**: tuna-os (hanthor)
 
 ---
 
@@ -23,15 +23,15 @@ Plasma user gets a native install from first boot to desktop.
 - **Parity**: covered by `installer-smoke.yml` + `docs/INSTALLER-FRONTENDS.md`
   checks (readiness stamp, non-blank, advances, per-screen OCR).
 - **Health**: active (pushed 08-29); install-recipe secrets handling shipped in
-  #35, backend coverage from #29 was extended in #42, and the unpinned
-  privileged backend (#33) remains open.
+  #35, backend coverage from #29 was extended in #42, and the privileged
+  fisherman backend embedded in the flatpak is now pinned to a commit (#50).
 
 ### Priorities
 
 | Priority | Item | Tracking | Status |
 |----------|------|----------|--------|
 | P0 | Install-recipe secrets — LUKS passphrase in QTemporaryDir | #34/#35 | ✅ Complete |
-| P1 | Unpin privileged install backend embedded in flatpak | #33 | 🟡 Open |
+| P1 | Pin privileged install backend embedded in flatpak | #33/#50 | ✅ Complete |
 | P1 | Backend test coverage preserved | #29/#42 | ✅ Complete |
 | P2 | ROADMAP-coverage entry in org ROADMAP tally | #1295 | ⬜ Not started |
 
@@ -46,7 +46,7 @@ Plasma user gets a native install from first boot to desktop.
 | Goal | Owner | Tracking | Status |
 |------|-------|----------|--------|
 | Green recipe-secrets handling (QTemporaryDir + perms) | hanthor | #34/#35 | ✅ Complete |
-| Unpin the privileged backend | hanthor | #33 | ⬜ Not started |
+| Pin the privileged backend to a commit | hanthor | #33/#50 | ✅ Complete |
 
 ### Next Quarter (2026 Q4)
 
